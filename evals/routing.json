@@ -284,8 +284,8 @@
     },
     {
       "id": 42,
-      "prompt": "Create two 3D game props in parallel using separate live Blender MCP workers and approved references.",
-      "expected_primary": "kk-delegate-3d-modelling",
+      "prompt": "Create two 3D game props in Blender from their approved references.",
+      "expected_primary": "kk-3d-modelling",
       "not_primary": []
     },
     {
@@ -293,13 +293,13 @@
       "prompt": "Fix a typo in the settings page button.",
       "expected_primary": null,
       "not_primary": [
-        "kk-delegate-3d-modelling"
+        "kk-3d-modelling"
       ]
     },
     {
       "id": 44,
-      "prompt": "Use seven isolated live Blender MCP workers on macOS to remodel these 3D props concurrently.",
-      "expected_primary": "kk-delegate-3d-modelling",
+      "prompt": "Remodel these seven 3D props in Blender against their approved references, one after another.",
+      "expected_primary": "kk-3d-modelling",
       "not_primary": [
         "kk-project-bootstrap"
       ]
@@ -307,19 +307,19 @@
     {
       "id": 45,
       "prompt": "make me a low poly treasure chest model for my roguelike, lid should open. export as glb pls",
-      "expected_primary": "kk-delegate-3d-modelling",
+      "expected_primary": "kk-3d-modelling",
       "not_primary": []
     },
     {
       "id": 46,
       "prompt": "Here's the character turnaround the artist sent (front/side/back). Turn it into a rigged 3D model we can drop into the game later.",
-      "expected_primary": "kk-delegate-3d-modelling",
+      "expected_primary": "kk-3d-modelling",
       "not_primary": []
     },
     {
       "id": 47,
       "prompt": "The m4a1 model's magazine looks too thin from the side. Remodel it against the approved reference and re-export.",
-      "expected_primary": "kk-delegate-3d-modelling",
+      "expected_primary": "kk-3d-modelling",
       "not_primary": []
     },
     {
@@ -327,7 +327,7 @@
       "prompt": "Import the staged crate.glb into our Godot project, set up collision and place three of them in level_02.",
       "expected_primary": null,
       "not_primary": [
-        "kk-delegate-3d-modelling"
+        "kk-3d-modelling"
       ]
     },
     {
@@ -335,7 +335,7 @@
       "prompt": "Our Unity URP materials look washed out on the imported characters. Fix the shader settings in the project.",
       "expected_primary": null,
       "not_primary": [
-        "kk-delegate-3d-modelling"
+        "kk-3d-modelling"
       ]
     },
     {
@@ -343,7 +343,7 @@
       "prompt": "Render a product turntable video of the existing sofa.blend for the marketing page.",
       "expected_primary": null,
       "not_primary": [
-        "kk-delegate-3d-modelling"
+        "kk-3d-modelling"
       ]
     }
   ]

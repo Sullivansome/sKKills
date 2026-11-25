@@ -1,5 +1,5 @@
 ---
-name: kk-delegate-3d-modelling
+name: kk-delegate-3d-modelling-codex
 description: Build or revise individual 3D game assets (props, weapons, characters, vehicles, modular kit pieces) in Blender, from a user-approved reference image through blockout, geometry, UVs, materials, textures and rig to a validated GLB plus editable .blend. Use whenever the user wants a 3D model made, remodelled, rigged, textured or exported for a game, including from a concept image or character turnaround, even if they don't mention Blender or MCP, and whenever several assets should be modelled in parallel. Each modeller runs in its own isolated live Blender process, so other Blender sessions stay untouched. Not for engine import, level placement, runtime materials or game logic; those belong to the project's integration workflow.
 ---
 

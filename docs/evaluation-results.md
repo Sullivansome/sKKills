@@ -6,6 +6,10 @@ Initial evaluation: 2026-09-10. Updated: 2026-11-19. These results distinguish p
 
 Removed twelve skills: `kk-software-lifecycle`, `kk-product-spec`, `kk-experience-design`, `kk-architecture-design`, `kk-platform-infrastructure`, `kk-ai-implementation`, `kk-software-verification`, `kk-security-review`, `kk-release-delivery`, `kk-production-ops`, `kk-software-evolution`, and `kk-ai-evaluation`. A review found that they mostly restated practice a capable coding agent already follows, carried no scripts or templates, and had never been run against a no-skill baseline except the single migration/release sample below, where the baseline also met all eight criteria. The two idea critics, `kk-game-idea-critic` and `kk-ios-app-idea-critic`, were also removed at the owner's request. `kk-project-bootstrap` and `kk-distribution` were kept because they carry personal signing policy, stack-specific references, and templates. Their cross-references to `kk-release-delivery` were removed. Routing cases whose expected lead was a removed skill now expect no lead skill. The lifecycle map and coverage audit were deleted; sections below describe the collection as it was when each check ran and remain in git history.
 
+## kk-3d-modelling — 2026-11-25
+
+New skill for modelling one asset at a time in live Blender through `mcp-for-blender` 2.2.4 (tool names taken from its `tools/list`). `scripts/inspect_glb.py` was checked against a real Blender 5.2 export and has regression tests in `tests/test_inspect_glb.py`. The five behavioral cases have not been run. The previous Codex parallel-worker skill is in `archive/`.
+
 ## Remaining-skill fixes — 2026-11-19
 
 Applied the review findings to the three remaining unverified skills. No agent behavioral runs were made for these changes; only the deterministic checks below.

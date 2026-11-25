@@ -328,6 +328,9 @@ def allocate(a):
 def run(a):
     model, service_tier = WORKER_PROFILES[a.complexity]
     reasoning_effort = 'high'
+    # Explicit user overrides for this run only; the profile supplies the defaults.
+    reasoning_effort = getattr(a, 'reasoning_effort', None) or reasoning_effort
+    service_tier = getattr(a, 'service_tier', None) or service_tier
     s = validate(a.session_file)
     with lock(s) as session_lock:
         child_check(s)
@@ -488,6 +491,10 @@ def main():
     q.add_argument('--prompt-file', required=True)
     q.add_argument('--reference-image', required=True)
     q.add_argument('--complexity', choices=WORKER_PROFILES, required=True)
+    q.add_argument('--reasoning-effort', choices=['low', 'medium', 'high', 'xhigh'],
+                   help='override the profile reasoning effort (default: high)')
+    q.add_argument('--service-tier', choices=['default', 'priority', 'flex'],
+                   help='override the profile service tier')
     q.add_argument('--resume-thread')
     q.set_defaults(fn=run)
     q = sub.add_parser('stop')

@@ -11,9 +11,9 @@ All skill identifiers and folders use the personal **`kk-` namespace**. The orig
 | [kk-project-bootstrap](kk-project-bootstrap/SKILL.md) | Reproducible tooling, staged-file hooks, real CI checks, initial release automation |
 | [kk-distribution](kk-distribution/SKILL.md) | Signed macOS, Windows/Chocolatey, Linux packages; verified installation and updates |
 | [kk-seo-growth](kk-seo-growth/SKILL.md) | Website SEO, search-intent content, AI-search visibility, and evidence-based discovery experiments |
-| [kk-delegate-3d-modelling](kk-delegate-3d-modelling/SKILL.md) | Delegate 3D assets by complexity through isolated live Blender MCP processes on macOS and Windows, with references and export review |
+| [kk-3d-modelling](kk-3d-modelling/SKILL.md) | Model, texture, rig and export individual 3D game assets in live Blender from Claude Code (Blender MCP plus computer use), from an approved reference to a validated GLB |
 
-Install only the skills you need. General engineering practice (implementation, review, security, release, operations) is left to the agent and its built-in commands such as Claude Code's `/code-review` and `/security-review`. A set of lifecycle skills covering those phases was removed on 2026-11-19 because it mostly restated default agent behaviour; see the [evaluation record](docs/evaluation-results.md).
+Install only the skills you need. Retired variants, such as the Codex parallel-worker 3D modelling skill, live in [archive/](archive/README.md) and are not validated or installed. General engineering practice (implementation, review, security, release, operations) is left to the agent and its built-in commands such as Claude Code's `/code-review` and `/security-review`. A set of lifecycle skills covering those phases was removed on 2026-11-19 because it mostly restated default agent behaviour; see the [evaluation record](docs/evaluation-results.md).
 
 ## Shipping software
 
@@ -49,7 +49,6 @@ Use Python 3.9+ in a local environment:
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements-dev.txt
 .venv/bin/python scripts/validate_skills.py
-.venv/bin/python -m unittest discover -s kk-delegate-3d-modelling/tests -v
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
