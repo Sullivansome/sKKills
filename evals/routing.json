@@ -364,6 +364,50 @@
       "not_primary": [
         "kk-3d-modelling"
       ]
+    },
+    {
+      "id": 53,
+      "prompt": "Check my staged changes for AI slop before I commit.",
+      "expected_primary": "kk-cleanup-review",
+      "not_primary": []
+    },
+    {
+      "id": 54,
+      "prompt": "The commit was blocked by the cleanup review gate. Review the staged diff and commit again.",
+      "expected_primary": "kk-cleanup-review",
+      "not_primary": []
+    },
+    {
+      "id": 55,
+      "prompt": "Audit the matchmaking module for duplicated rules, dead code and lifecycle leaks before we refactor. Review only.",
+      "expected_primary": "kk-cleanup-review",
+      "not_primary": [
+        "kk-project-bootstrap"
+      ]
+    },
+    {
+      "id": 56,
+      "prompt": "Find security vulnerabilities in the pending changes on this branch.",
+      "expected_primary": null,
+      "not_primary": [
+        "kk-cleanup-review"
+      ]
+    },
+    {
+      "id": 57,
+      "prompt": "Add a pre-commit hook that runs the linter and formatter on staged files.",
+      "expected_primary": "kk-project-bootstrap",
+      "not_primary": [
+        "kk-cleanup-review"
+      ]
+    },
+    {
+      "id": 58,
+      "prompt": "Rename the Player class to Avatar across the project and update all references.",
+      "expected_primary": null,
+      "not_primary": [
+        "kk-cleanup-review"
+      ]
     }
   ]
 }

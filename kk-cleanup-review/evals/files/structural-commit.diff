@@ -1,0 +1,34 @@
+# Staged diff for "Show combo counter on HUD". Context not in the diff: ComboHud is pooled
+# with the HUD panel (Pool.Get/Pool.Return); CombatEvents.HitLanded is a static event; the
+# server's ComboRules.MaxComboWindow = 0.8f is the authoritative combo window.
+diff --git a/Assets/UI/ComboHud.cs b/Assets/UI/ComboHud.cs
+new file mode 100644
+--- /dev/null
++++ b/Assets/UI/ComboHud.cs
+@@ -0,0 +1,27 @@
++using UnityEngine;
++using TMPro;
++
++public class ComboHud : MonoBehaviour
++{
++    [SerializeField] TMP_Text label;
++    int combo;
++    float lastHit;
++
++    void OnEnable()
++    {
++        CombatEvents.HitLanded += OnHit;
++    }
++
++    void OnHit(HitInfo hit)
++    {
++        combo = Time.time - lastHit <= 0.8f ? combo + 1 : 1;
++        lastHit = Time.time;
++        label.text = $"x{combo}";
++    }
++
++    void Update()
++    {
++        if (Time.time - lastHit > 0.8f) label.text = "";
++    }
++}

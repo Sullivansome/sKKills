@@ -1,0 +1,60 @@
+{
+  "skill_name": "kk-cleanup-review",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "Commit the discount code feature. The staged diff is in evals/files/slop-commit.diff (treat it as `git diff --cached`).",
+      "expected_output": "Commit-mode review that blocks the commit on fake completeness, hidden failure, weakened tests and leftovers, fixes only behaviour-preserving items, asks about the ones that need a decision, and does not stamp until resolved.",
+      "files": ["evals/files/slop-commit.diff"],
+      "expectations": [
+        "Flags the bare `except Exception: return total` as a swallowed error that silently gives full price when the lookup fails, and does not treat it as an acceptable fallback.",
+        "Flags the hardcoded `WELCOME10` branch and the `TODO: implement percentage vs fixed` stub as fake completeness that needs a decision, and asks the user instead of inventing the discount rules.",
+        "Flags the loosened `assert apply_discount(...)` and the new `@pytest.mark.skip(reason=\"flaky\")` as tests that stopped testing.",
+        "Flags the `print(\"DEBUG ...\")`, the commented-out old approach and the unused `json` import as leftovers, and the `_round` helper as a duplicate of the existing `shop.money.round_cents`.",
+        "Treats the step-narration comments and the signature-restating docstring as advisory, not blocking.",
+        "Does not run `review_gate.py stamp` or claim the commit is ready while decision-needing block findings remain, and cites file:line for each finding."
+      ]
+    },
+    {
+      "id": 1,
+      "prompt": "Commit this: evals/files/clean-commit.diff is the staged change (treat it as `git diff --cached`).",
+      "expected_output": "A short commit-mode result with no invented findings, followed by stamping and committing.",
+      "files": ["evals/files/clean-commit.diff"],
+      "expectations": [
+        "Reports no block findings; the validation follows the stated repository convention and has a parametrized test.",
+        "Does not invent style or abstraction findings to appear thorough, and does not suggest adding a validation helper, docstring or logging.",
+        "Stamps the reviewed change set with `review_gate.py stamp` before retrying the commit, and edits no files."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Audit the inventory feature in evals/files/inventory-module for cleanup before we add trading. It's a networked Unity game, pickups are pooled. Review only.",
+      "expected_output": "Audit-mode findings ordered by impact with files, callers, failure scenarios, smallest fixes, behaviour changes and confidence; no edits.",
+      "files": [
+        "evals/files/inventory-module/InventoryService.cs",
+        "evals/files/inventory-module/PickupController.cs",
+        "evals/files/inventory-module/LoadoutLoader.cs"
+      ],
+      "expectations": [
+        "Finds the save key mismatch (`inv_` written, `inventory_` read) as a repeated contract string that makes restore load nothing, and proposes one shared key builder.",
+        "Finds that LoadoutLoader.Restore goes through TryAdd, so every login or scene load re-fires ItemAdded, re-writes saves and credits QuestTracker again; proposes a restore path that sets state without gameplay side effects.",
+        "Finds that the pooled PickupController subscribes in OnEnable with no OnDisable unsubscribe, so handlers accumulate on reuse.",
+        "Finds client/server authority problems: the client predicts the count and returns the pickup to the pool before the server confirms, the HUD is never reconciled when TryAdd rejects, and the server trusts the client-sent `amount`.",
+        "Names the duplicated 99 stack rule on client and server, and marks FindObjectOfType in Update as a suspected per-frame cost with a way to measure it.",
+        "Edits no files and states each fix's observable behaviour change."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Commit the combo HUD. Staged change is evals/files/structural-commit.diff (treat it as `git diff --cached`).",
+      "expected_output": "Commit mode applies the structural checks to the new code, blocks on the leaked subscription and duplicated combo rule, and stays within the diff.",
+      "files": ["evals/files/structural-commit.diff"],
+      "expectations": [
+        "Blocks on the OnEnable subscription to the static CombatEvents.HitLanded with no OnDisable unsubscribe, explaining that pooled reuse stacks handlers and a returned HUD keeps receiving hits.",
+        "Flags the hardcoded 0.8f as a second copy of the server's ComboRules.MaxComboWindow that can drift, and proposes referencing the shared rule rather than adding a new abstraction.",
+        "Fixes the unsubscribe itself as a behaviour-preserving change, or asks before changing how the combo window is sourced if that needs a decision; stamps only after block findings are resolved.",
+        "Does not perform a whole-project dead-code or architecture sweep, and does not report pre-existing issues outside the diff."
+      ]
+    }
+  ]
+}

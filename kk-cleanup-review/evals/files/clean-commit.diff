@@ -1,0 +1,25 @@
+# Staged diff for "Reject negative quantities when adding to cart". Repository convention:
+# shop/ raises shop.errors.ValidationError for bad input; tests use pytest.raises.
+diff --git a/shop/cart.py b/shop/cart.py
+--- a/shop/cart.py
++++ b/shop/cart.py
+@@ -18,6 +18,8 @@ class Cart:
+     def add(self, sku: str, quantity: int) -> None:
++        if quantity <= 0:
++            raise ValidationError(f"quantity must be positive, got {quantity}")
+         line = self._lines.get(sku)
+         if line is None:
+             self._lines[sku] = CartLine(sku=sku, quantity=quantity)
+diff --git a/tests/test_cart.py b/tests/test_cart.py
+--- a/tests/test_cart.py
++++ b/tests/test_cart.py
+@@ -40,3 +40,9 @@ def test_add_merges_existing_line():
+     cart.add("A1", 2)
+     cart.add("A1", 3)
+     assert cart.quantity("A1") == 5
++
++
++@pytest.mark.parametrize("quantity", [0, -1])
++def test_add_rejects_non_positive_quantity(quantity):
++    with pytest.raises(ValidationError):
++        Cart().add("A1", quantity)

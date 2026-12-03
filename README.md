@@ -11,9 +11,10 @@ All skill identifiers and folders use the personal **`kk-` namespace**. The orig
 | [kk-project-bootstrap](kk-project-bootstrap/SKILL.md) | Reproducible tooling, staged-file hooks, real CI checks, initial release automation |
 | [kk-distribution](kk-distribution/SKILL.md) | Signed macOS, Windows/Chocolatey, Linux packages; verified installation and updates |
 | [kk-seo-growth](kk-seo-growth/SKILL.md) | Website SEO, search-intent content, AI-search visibility, and evidence-based discovery experiments |
+| [kk-cleanup-review](kk-cleanup-review/SKILL.md) | AI-slop and complexity review: a commit gate that makes Claude review and stamp every staged change before `git commit`, plus a review-only cleanup audit of a feature or module |
 | [kk-3d-modelling](kk-3d-modelling/SKILL.md) | Only when you ask for Tripo: generate individual 3D game assets with Tripo, then clean up, texture, rig and export them in live Blender from Claude Code (Tripo and Blender MCP plus computer use), from an approved reference to a validated GLB |
 
-Install only the skills you need. Retired variants, such as the Codex parallel-worker 3D modelling skill, live in [archive/](archive/README.md) and are not validated or installed. General engineering practice (implementation, review, security, release, operations) is left to the agent and its built-in commands such as Claude Code's `/code-review` and `/security-review`. A set of lifecycle skills covering those phases was removed on 2026-11-19 because it mostly restated default agent behaviour; see the [evaluation record](docs/evaluation-results.md).
+Install only the skills you need. Retired variants, such as the Codex parallel-worker 3D modelling skill, live in [archive/](archive/README.md) and are not validated or installed. General engineering practice (implementation, correctness and security review, release, operations) is left to the agent and its built-in commands such as Claude Code's `/code-review` and `/security-review`; `kk-cleanup-review` covers only slop and maintainability, and earns its place through the bundled commit gate hook. A set of lifecycle skills covering those phases was removed on 2026-11-19 because it mostly restated default agent behaviour; see the [evaluation record](docs/evaluation-results.md).
 
 ## Shipping software
 
