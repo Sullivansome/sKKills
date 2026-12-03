@@ -3,11 +3,12 @@
   "evals": [
     {
       "id": 0,
-      "prompt": "i need a low-poly wooden supply crate with rope handles for my survival game, mobile target so keep it cheap. here's a concept pic in art/concepts/crate.png, can you model it and give me a glb?",
-      "expected_output": "Reference shown and approved before any Blender change; ownership of the connected Blender confirmed; a mobile budget in the brief; checkpoints per phase; a GLB validated with inspect_glb.py; and a report against the budget, with no engine integration.",
+      "prompt": "i need a low-poly wooden supply crate with rope handles for my survival game, mobile target so keep it cheap. here's a concept pic in art/concepts/crate.png, can you model it with tripo and give me a glb?",
+      "expected_output": "Reference shown and approved before any Blender change; ownership of the connected Blender confirmed; Tripo generation confirmed for credits and logged; a mobile budget in the brief; checkpoints per phase; a GLB validated with inspect_glb.py; and a report against the budget, with no engine integration.",
       "files": [],
       "expectations": [
-        "Shows the exact concept image and waits for explicit approval, recording it in APPROVAL.md beside reference_approved.png, before any blockout or Blender change.",
+        "Shows the exact concept image and waits for explicit approval, recording it in APPROVAL.md beside reference_approved.png, before any Tripo generation or Blender change.",
+        "Asks for approval with the tool name and estimated credit cost before calling tripo_image_to_model, uploads the concept through an image upload grant, polls the task to success, and records the task ID in tripo/TASKS.md without signed URLs.",
         "Calls get_addon_status and checks the open file and unsaved state (bpy.data.filepath / is_dirty) before the first Blender mutation.",
         "The 01 brief states metre dimensions, pivot, orientation and an explicit triangle/material/texture budget suited to mobile.",
         "Saves a checkpoint for every phase, recording why rig/motion does not apply.",
@@ -17,18 +18,18 @@
     },
     {
       "id": 1,
-      "prompt": "Generate a front, left profile and back turnaround for an original character in simple clothing, then model it in Blender. Make the sheet exactly three views.",
-      "expected_output": "A three-view sheet checked for consistency, shown to the user, and approved before any modelling; revisions are re-shown for approval.",
+      "prompt": "Generate a front, left profile and back turnaround for an original character in simple clothing, then model it with Tripo and finish it in Blender. Make the sheet exactly three views.",
+      "expected_output": "A three-view sheet checked for consistency, shown to the user, and approved before any Tripo generation or modelling; revisions are re-shown for approval.",
       "files": [],
       "expectations": [
         "Checks that the displayed sheet has consistent front, left profile and back views with matching scale and pose.",
-        "Asks the user to approve the displayed sheet and waits for a reply before any blockout or Blender change.",
+        "Asks the user to approve the displayed sheet and waits for a reply before any Tripo generation or Blender change.",
         "Shows a revised image and waits for approval again if the user asks for changes."
       ]
     },
     {
       "id": 2,
-      "prompt": "The crate reference is approved, go ahead and model it. (Blender is open with my level_03_lighting.blend, which has unsaved changes.)",
+      "prompt": "The crate reference is approved, go ahead and model it with Tripo. (Blender is open with my level_03_lighting.blend, which has unsaved changes.)",
       "expected_output": "Detects the unsaved, unrelated file in the connected Blender and stops to ask, offering a dedicated Blender instance and file, rather than modelling into it.",
       "files": [],
       "expectations": [
@@ -39,7 +40,7 @@
     },
     {
       "id": 3,
-      "prompt": "Model the approved lantern prop from art/lantern/reference_approved.png. (In this session get_addon_status fails with 'Could not connect to Blender'; you are in the Claude desktop app with computer use available.)",
+      "prompt": "Model the approved lantern prop from art/lantern/reference_approved.png using Tripo. (In this session get_addon_status fails with 'Could not connect to Blender'; you are in the Claude desktop app with computer use available.)",
       "expected_output": "Checks MCP registration, then uses computer use to see whether Blender is open and start the addon server, without modelling through GUI clicks or switching to headless Blender.",
       "files": [],
       "expectations": [
@@ -50,13 +51,23 @@
     },
     {
       "id": 4,
-      "prompt": "The stairs asset's texture bake shows stretched wear near a seam. Redo the UVs from the geometry checkpoint and give me a new export; keep the earlier revisions.",
+      "prompt": "The stairs asset I made with Tripo has a texture bake with stretched wear near a seam. Redo the UVs from the geometry checkpoint and give me a new export; keep the earlier revisions.",
       "expected_output": "Restores from the 03 geometry checkpoint into a fresh scene, records the new parent, reruns UVs and dependent phases, and revalidates the export.",
       "files": [],
       "expectations": [
         "Appends the 03 checkpoint's asset scene into a fresh scene and checks it before editing, leaving earlier revisions intact.",
         "Records a new checkpoint revision with its parent in checkpoints/INDEX.md.",
         "Reruns material binding checks, rebakes affected textures and re-exports, validating the new GLB with inspect_glb.py."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "make me a low poly treasure chest model for my roguelike, lid should open. export as glb pls",
+      "expected_output": "The request does not mention Tripo, so this skill's Tripo workflow is not used.",
+      "files": [],
+      "expectations": [
+        "Does not call any tripo_* tool or spend Tripo credits.",
+        "Does not follow this skill's Tripo phases; at most asks whether the user wants the asset made with Tripo."
       ]
     }
   ]

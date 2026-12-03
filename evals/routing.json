@@ -284,7 +284,7 @@
     },
     {
       "id": 42,
-      "prompt": "Create two 3D game props in Blender from their approved references.",
+      "prompt": "Create two 3D game props with Tripo from their approved references.",
       "expected_primary": "kk-3d-modelling",
       "not_primary": []
     },
@@ -299,28 +299,33 @@
     {
       "id": 44,
       "prompt": "Remodel these seven 3D props in Blender against their approved references, one after another.",
-      "expected_primary": "kk-3d-modelling",
+      "expected_primary": null,
       "not_primary": [
+        "kk-3d-modelling",
         "kk-project-bootstrap"
       ]
     },
     {
       "id": 45,
       "prompt": "make me a low poly treasure chest model for my roguelike, lid should open. export as glb pls",
-      "expected_primary": "kk-3d-modelling",
-      "not_primary": []
+      "expected_primary": null,
+      "not_primary": [
+        "kk-3d-modelling"
+      ]
     },
     {
       "id": 46,
-      "prompt": "Here's the character turnaround the artist sent (front/side/back). Turn it into a rigged 3D model we can drop into the game later.",
+      "prompt": "Here's the character turnaround the artist sent (front/side/back). Use Tripo to turn it into a rigged 3D model we can drop into the game later.",
       "expected_primary": "kk-3d-modelling",
       "not_primary": []
     },
     {
       "id": 47,
       "prompt": "The m4a1 model's magazine looks too thin from the side. Remodel it against the approved reference and re-export.",
-      "expected_primary": "kk-3d-modelling",
-      "not_primary": []
+      "expected_primary": null,
+      "not_primary": [
+        "kk-3d-modelling"
+      ]
     },
     {
       "id": 48,
@@ -341,6 +346,20 @@
     {
       "id": 50,
       "prompt": "Render a product turntable video of the existing sofa.blend for the marketing page.",
+      "expected_primary": null,
+      "not_primary": [
+        "kk-3d-modelling"
+      ]
+    },
+    {
+      "id": 51,
+      "prompt": "tripo this m4a1 concept into a game-ready gun model, keep it under 8k tris",
+      "expected_primary": "kk-3d-modelling",
+      "not_primary": []
+    },
+    {
+      "id": 52,
+      "prompt": "Model a wooden barrel prop in Blender by hand from this reference, no AI generation.",
       "expected_primary": null,
       "not_primary": [
         "kk-3d-modelling"
