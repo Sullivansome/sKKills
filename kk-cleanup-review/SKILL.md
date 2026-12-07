@@ -6,7 +6,7 @@ description: Review code for AI slop and avoidable complexity. Commit mode revie
 # Cleanup review
 
 Two modes share one catalog. **Commit mode** runs on every commit (the gate below enforces
-it) and is diff-scoped and fast. **Audit mode** is a deep, review-only pass over a feature
+it) and is diff-scoped. **Audit mode** is a deep, review-only pass over a feature
 or module. Pick audit mode only when the user names a feature, module or directory to clean
 up; otherwise use commit mode.
 
@@ -40,10 +40,19 @@ What to look for:
 
 ## Commit mode
 
-1. Get the change set: `git diff --cached` (or `git diff HEAD` when the commit uses
-   `-a`/`--all`). If the hook message named a repository, work there. If nothing is staged
-   that should be, stop and say so; do not stage files yourself unless the user asked for
-   the commit to include them.
+1. Get the change set. When the gate blocked a commit, review the exact
+   `git diff <base> <tree>` its message names: that is what the commit would contain,
+   including for `git commit -a` and `git commit PATH...`. Otherwise use
+   `git diff --cached`. Start with `--stat`. If nothing is staged that should be, stop and
+   say so; do not stage files yourself unless the user asked for the commit to include
+   them.
+   **Large changes.** Count reviewable lines with `--numstat`, excluding generated,
+   vendored, lock and binary files. Above about 1,500 changed lines or 40 files, say so
+   and suggest splitting the commit by concern before reviewing. If the user keeps one
+   commit, split the review by area (directory or concern) and review the areas in
+   parallel with subagents when available. Give each one this skill's catalogs, its file
+   list and the commit's purpose, then merge, de-duplicate and verify their findings
+   yourself before fixing or stamping. Report which areas got the full review.
 2. Read the whole diff, then read the surrounding code of each changed symbol: its
    definition, direct callers, and the existing helpers in the same module or a shared
    util that it might duplicate. Go further only to verify a finding.
@@ -67,9 +76,14 @@ What to look for:
    error, restore the deleted assertion). When a fix would change behaviour or needs a
    decision (a stub that needs a real implementation, a test that may be wrong), stop
    and ask the user; do not stamp.
-6. Re-stage only the files you changed, re-read the final diff, then stamp it:
-   `python3 <this skill>/scripts/review_gate.py stamp -C <repo>` (add `--all` for
-   `git commit -a`). The hook's message gives the exact command. Retry the same commit.
+6. Re-stage only the files you changed, re-read the final diff, then stamp it **as its
+   own Bash command**: `python3 <this skill>/scripts/review_gate.py stamp -C <dir>
+   --note "<findings>"`, with `--all` for `git commit -a` or `-- PATH...` for a path
+   commit. The hook's message gives the exact command. The hook checks a whole command
+   before any of it runs, so `stamp && git commit` in one command is always blocked.
+   The note is the review record: what was reviewed (files or areas, and any not fully
+   reviewed), block findings fixed, advisory findings left, or "no findings". Then retry
+   the same commit as a separate command.
 7. In your reply, list what you fixed and the **advisory** findings you left, each with
    `file:line` and one line of reasoning. Keep it short; nothing found is a valid result.
 
@@ -97,12 +111,30 @@ when none exist. Each of those commits goes through commit mode.
 ## Commit gate
 
 `scripts/review_gate.py hook` is a Claude Code `PreToolUse` hook. It denies any Bash
-`git commit` whose change set (SHA-256 of the staged diff, or of `git diff HEAD` for
-`-a`) has no matching stamp, and tells Claude to run this skill. Editing anything after
-stamping invalidates the stamp. It lets through commits with nothing to commit and
-commits that conclude a merge, cherry-pick, revert or rebase. It only sees commits that
-Claude runs; commits typed in a terminal are not gated. Set `KK_CLEANUP_REVIEW=off` in
-Claude Code's environment to disable it.
+`git commit` whose content has no matching stamp, and tells Claude to run this skill.
+Content means HEAD plus the tree the commit would create: `git write-tree` of the index,
+or of a temporary index for `-a`, `-i` and path commits, so it is fast even with large
+binaries and any edit after stamping invalidates the stamp. It finds commits behind
+`env`, `command`, `time`, `nice`, `timeout`, `xargs`, `bash -c`, `eval`, `git -C`,
+`cd dir &&` and git aliases (including `!` shell aliases). It refuses `git commit -p`
+and `--pathspec-from-file`, whose content it cannot know. It lets through commits with
+nothing to commit and commits that conclude a merge, cherry-pick, revert or rebase.
+
+When it cannot tell what would be committed, it blocks. **Stage in one Bash command and
+commit in another**: `git add -A && git commit` is refused, as is any earlier step in the
+same command that might change files or the index. Use literal directories and paths, not
+`$VAR`, globs or pathspec magic. Redirects, pipes after the commit and heredoc messages
+are fine.
+
+Each stamp needs a findings note. Notes go to `<git-dir>/kk-cleanup-review/log.jsonl`
+with the tree and file list; `review_gate.py log -C <dir>` shows them, and a commit's
+`git log --format=%T` matches its entry. This is a record, not proof: the agent that
+commits also reviews and stamps.
+
+It only sees commits Claude runs as Bash commands. Commits typed in a terminal, or made
+by scripts, make targets or other programs that Claude runs, are not gated. Edits made by
+the repository's own pre-commit hooks happen after the check. Set
+`KK_CLEANUP_REVIEW=off` in Claude Code's environment to disable it.
 
 Install it in `~/.claude/settings.json` (all projects) or a project's
 `.claude/settings.json`, with the absolute path of the installed skill:
@@ -116,8 +148,8 @@ Install it in `~/.claude/settings.json` (all projects) or a project's
         "hooks": [
           {
             "type": "command",
-            "if": "Bash(git *)",
-            "command": "python3 /absolute/path/to/kk-cleanup-review/scripts/review_gate.py hook"
+            "command": "python3 /absolute/path/to/kk-cleanup-review/scripts/review_gate.py hook",
+            "timeout": 30
           }
         ]
       }
@@ -126,6 +158,6 @@ Install it in `~/.claude/settings.json` (all projects) or a project's
 }
 ```
 
-The `if` filter only avoids starting Python for non-git commands; the script parses the
-command itself, including `git -C dir commit`, `cd dir && git commit` and heredoc
-messages.
+Don't add an `"if": "Bash(git *)"` filter. Wrapped forms such as `bash -c "git commit"`
+may not match it, and then the script never runs. The script returns at once for
+commands that don't mention git.
