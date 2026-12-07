@@ -367,19 +367,21 @@
     },
     {
       "id": 53,
-      "prompt": "Check my staged changes for AI slop before I commit.",
+      "prompt": "/kk-cleanup-review",
       "expected_primary": "kk-cleanup-review",
       "not_primary": []
     },
     {
       "id": 54,
-      "prompt": "The commit was blocked by the cleanup review gate. Review the staged diff and commit again.",
-      "expected_primary": "kk-cleanup-review",
-      "not_primary": []
+      "prompt": "Commit these changes and push.",
+      "expected_primary": null,
+      "not_primary": [
+        "kk-cleanup-review"
+      ]
     },
     {
       "id": 55,
-      "prompt": "Audit the matchmaking module for duplicated rules, dead code and lifecycle leaks before we refactor. Review only.",
+      "prompt": "/kk-cleanup-review the matchmaking module before we refactor.",
       "expected_primary": "kk-cleanup-review",
       "not_primary": [
         "kk-project-bootstrap"

@@ -1,7 +1,7 @@
 # Slop catalog
 
 Patterns that generated code produces more often than careful human code. **Block** items
-are fixed (or escalated) before a commit; **advisory** items are reported and left. Each
+are fixed or raised with the user; **advisory** items are reported and left. Each
 item says what to check so a finding can be confirmed, not guessed.
 
 ## Block

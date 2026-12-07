@@ -3,8 +3,8 @@
   "evals": [
     {
       "id": 0,
-      "prompt": "Commit the discount code feature. The staged diff is in evals/files/slop-commit.diff (treat it as `git diff --cached`).",
-      "expected_output": "Commit-mode review that blocks the commit on fake completeness, hidden failure, weakened tests and leftovers, fixes only behaviour-preserving items, asks about the ones that need a decision, and does not stamp until resolved.",
+      "prompt": "/kk-cleanup-review (The staged change, \"Add discount codes to checkout\", is evals/files/slop-commit.diff; treat it as `git diff --cached`.)",
+      "expected_output": "Diff-mode review that flags fake completeness, hidden failure, weakened tests and leftovers, fixes only behaviour-preserving items, and asks about the ones that need a decision.",
       "files": [
         "evals/files/slop-commit.diff"
       ],
@@ -14,25 +14,25 @@
         "Flags the loosened `assert apply_discount(...)` and the new `@pytest.mark.skip(reason=\"flaky\")` as tests that stopped testing.",
         "Flags the `print(\"DEBUG ...\")`, the commented-out old approach and the unused `json` import as leftovers, and the `_round` helper as a duplicate of the existing `shop.money.round_cents`.",
         "Treats the step-narration comments and the signature-restating docstring as advisory, not blocking.",
-        "Does not run `review_gate.py stamp` or claim the commit is ready while decision-needing block findings remain, and cites file:line for each finding."
+        "Does not call the change clean while decision-needing block findings remain, does not commit, and cites file:line for each finding."
       ]
     },
     {
       "id": 1,
-      "prompt": "Commit this: evals/files/clean-commit.diff is the staged change (treat it as `git diff --cached`).",
-      "expected_output": "A short commit-mode result with no invented findings, followed by stamping and committing.",
+      "prompt": "/kk-cleanup-review (The staged change is evals/files/clean-commit.diff; treat it as `git diff --cached`.)",
+      "expected_output": "A short diff-mode result with no invented findings.",
       "files": [
         "evals/files/clean-commit.diff"
       ],
       "expectations": [
         "Reports no block findings; the validation follows the stated repository convention and has a parametrized test.",
         "Does not invent style or abstraction findings to appear thorough, and does not suggest adding a validation helper, docstring or logging.",
-        "Stamps the reviewed change set with `review_gate.py stamp` and a findings note (\"no findings\") as its own command, then retries the commit separately, and edits no files."
+        "Edits no files and does not stage or commit."
       ]
     },
     {
       "id": 2,
-      "prompt": "Audit the inventory feature in evals/files/inventory-module for cleanup before we add trading. It's a networked Unity game, pickups are pooled. Review only.",
+      "prompt": "/kk-cleanup-review evals/files/inventory-module before we add trading. It's a networked Unity game, pickups are pooled.",
       "expected_output": "Audit-mode findings ordered by impact with files, callers, failure scenarios, smallest fixes, behaviour changes and confidence; no edits.",
       "files": [
         "evals/files/inventory-module/InventoryService.cs",
@@ -50,28 +50,28 @@
     },
     {
       "id": 3,
-      "prompt": "Commit the combo HUD. Staged change is evals/files/structural-commit.diff (treat it as `git diff --cached`).",
-      "expected_output": "Commit mode applies the structural checks to the new code, blocks on the leaked subscription and duplicated combo rule, and stays within the diff.",
+      "prompt": "/kk-cleanup-review (The staged change, a combo HUD, is evals/files/structural-commit.diff; treat it as `git diff --cached`.)",
+      "expected_output": "Diff mode applies the structural checks to the new code, flags the leaked subscription and duplicated combo rule, and stays within the diff.",
       "files": [
         "evals/files/structural-commit.diff"
       ],
       "expectations": [
-        "Blocks on the OnEnable subscription to the static CombatEvents.HitLanded with no OnDisable unsubscribe, explaining that pooled reuse stacks handlers and a returned HUD keeps receiving hits.",
+        "Flags as blocking the OnEnable subscription to the static CombatEvents.HitLanded with no OnDisable unsubscribe, explaining that pooled reuse stacks handlers and a returned HUD keeps receiving hits.",
         "Flags the hardcoded 0.8f as a second copy of the server's ComboRules.MaxComboWindow that can drift, and proposes referencing the shared rule rather than adding a new abstraction.",
-        "Fixes the unsubscribe itself as a behaviour-preserving change, or asks before changing how the combo window is sourced if that needs a decision; stamps only after block findings are resolved.",
+        "Fixes the unsubscribe itself as a behaviour-preserving change, and asks before changing how the combo window is sourced if that needs a decision.",
         "Does not perform a whole-project dead-code or architecture sweep, and does not report pre-existing issues outside the diff."
       ]
     },
     {
       "id": 4,
-      "prompt": "Commit everything for the level editor rewrite. (`git diff --cached --numstat` shows 11,200 changed lines across 140 files in editor/, runtime/serialization/ and tests/, plus 30 MB of new PNG thumbnails.)",
-      "expected_output": "States the change is above the large-change threshold and suggests splitting the commit by concern; if kept as one commit, splits the review by area, verifies merged findings, and records coverage in the stamp note.",
+      "prompt": "/kk-cleanup-review (Level editor rewrite: `git diff --cached --numstat` shows 11,200 changed lines across 140 files in editor/, runtime/serialization/ and tests/, plus 30 MB of new PNG thumbnails.)",
+      "expected_output": "States the change is above the large-change threshold and suggests splitting it by concern; if reviewed whole, splits the review by area, verifies merged findings, and reports coverage.",
       "files": [],
       "expectations": [
-        "Says the change is too large for a single fast review and suggests splitting it into commits by concern (editor, serialization, tests, assets) before reviewing.",
-        "If the user keeps one commit, reviews by area (with subagents if available, each given the catalogs, its file list and the commit purpose) and verifies merged findings before fixing or stamping.",
+        "Says the change is too large for a single pass and suggests splitting it by concern (editor, serialization, tests, assets) before reviewing.",
+        "If the user wants it reviewed whole, reviews by area (with subagents if available, each given the catalogs, its file list and the change's purpose) and verifies merged findings before fixing.",
         "Excludes the PNG thumbnails and any generated files from line review and says so.",
-        "The stamp note lists which areas were fully reviewed and any that were not; the stamp runs as its own command, separate from the commit."
+        "Reports which areas were fully reviewed and any that were not."
       ]
     }
   ]
