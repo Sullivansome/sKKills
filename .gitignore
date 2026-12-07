@@ -1,5 +1,4 @@
 # Eval workspace (local test-run artifacts)
-project-bootstrap-workspace/
 *-workspace/
 .venv/
 __pycache__/
